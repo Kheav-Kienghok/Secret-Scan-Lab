@@ -1,10 +1,10 @@
 # Secret Scan for Demo Lab
 
-Intentionally vulnerable. Do not deploy. The secrets are random and fake.
+Intentionally vulnerable. Do not deploy. The original commit contains random, fake secrets; their two Gitleaks findings are baselined in `.gitleaksignore`.
 
 | Job | Finds | Where |
 |---|---|---|
-| secrets (Gitleaks) | fake API key and password | `src/config.js` |
+| secrets (Gitleaks) | historical fake API key and password | `src/config.js` |
 | dependencies (OSV-Scanner) | old axios, express, lodash, minimist | `package-lock.json` |
 
 ## Run it
@@ -25,7 +25,7 @@ git commit -m "Add vulnerable app"
 git push -u origin test-vulns
 ```
 
-Open a PR from `test-vulns` to `main`. Both jobs should **fail**.
+Open a PR from `test-vulns` to `main`. The dependencies job should **fail**; the secrets job ignores only the two known fake values from the original commit.
 
 ## Run locally
 
@@ -39,6 +39,6 @@ Gitleaks `detect` reads git history, so commit before running it.
 ## Make it pass
 
 - Dependencies: `npm install axios@latest express@latest lodash@latest minimist@latest`, then commit the lockfile.
-- Secrets: read values from `process.env`. Editing the file is not enough, because
-  the old commit stays in history. Recreate the branch from `main` with clean
-  files. For a real leak, rotate the secret first.
+- Secrets: read values from `process.env`. The app does this already, and the two
+  findings from the original commit are baselined. For a real leak, rotate the
+  secret first.
