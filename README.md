@@ -1,4 +1,4 @@
-# scan-test
+# Secret Scan for Demo Lab
 
 Intentionally vulnerable. Do not deploy. The secrets are random and fake.
 
